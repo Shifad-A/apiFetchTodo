@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax-Api</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+</head>
+
+<body>
+    <div class="row p-5">
+        <div class="col-4"></div>
+        <div class="col-4 p-5 ">
+            <h1 class="text-center  mb-4">ToDo Liist</h1>
+            <table class="table ">
+                <thead>
+                    <tr>
+                        <th scope="col">User id</th>
+                        <th scope="col">Id</th>
+                        <th scope="col">Title</th>
+                        <th scope="col">Completed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                </tbody>
+                <tbody id="data">
+
+                </tbody>
+            </table>
+
+        </div>
+        <div class="col-4"></div>
+    </div>
+
+    <script>
+
+        async function fetchApi(){
+            const res =await fetch('https://dummyjson.com/todo');
+            const arr=await res.json()
+            const todoArray=arr.todos
+            console.log(todoArray);
+            
+
+             todoArray.map((item)=>(
+                data.innerHTML += `
+                
+                <tr>
+                        <th scope="row">${item.userId}</th>
+                        <td>${item.id}</td>
+                        <td>${item.todo}</td>
+                        <td>${item.completed}</td>
+                    </tr>
+                `   
+            ))
+        }
+        fetchApi()
+        
+
+    </script>
+
+</body>
+
+</html>
